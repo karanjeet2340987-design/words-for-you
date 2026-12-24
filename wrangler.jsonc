@@ -1,8 +1,16 @@
 {
   "name": "words-for-you",
+  "main": "src/index.js",
   "compatibility_date": "2025-01-01",
   "workers_dev": true,
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "GIFTS",
+      "id": "6880307c09344611b27373eb28186d88"
+    }
+  ]
 }

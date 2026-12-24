@@ -247,6 +247,11 @@ small{display:block;font-size:15px;line-height:1.35;color:#a3a3a3;font-weight:40
 .toast{position:fixed;z-index:90;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));translate:-50% 10px;width:max-content;max-width:calc(100vw - 40px);padding:12px 20px 10px;border-radius:12px;background:#fff;color:#000;text-align:center;font-size:16px;line-height:1.35;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
 .toast.on{opacity:1;translate:-50% 0}
 @media(prefers-reduced-motion:reduce){.caret{animation:none}.band,.bow g,.knot,.sheet,.reading .sheet,.player .editor{transition:opacity .2s!important}}
+.ad-slot{display:grid;justify-items:center;gap:6px;padding:18px 12px 8px}
+.ad-slot small{color:#737373;font:11px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ad-slot .ad-wide{display:none}
+.ad-slot .privacy{color:#8a8a8a;font:13px/1.4 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:760px){.ad-slot .ad-narrow{display:none}.ad-slot .ad-wide{display:block}}
 </style>
 </head>
 <body>
@@ -279,6 +284,34 @@ small{display:block;font-size:15px;line-height:1.35;color:#a3a3a3;font-weight:40
       <button type="button" class="btn text" id="poster">Download as a poster</button>
     </details>
   </form>
+  <div class="ad-slot" aria-label="Advertisement">
+    <small>Advertisement</small>
+    <div class="ad-narrow">
+      <script>
+        atOptions = {
+          'key' : 'bd309bdc8e06353166f45e491b571eee',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/bd309bdc8e06353166f45e491b571eee"></script>
+    </div>
+    <div class="ad-wide">
+      <script>
+        atOptions = {
+          'key' : 'd10365ab6b0cd0d509c341a275cb6679',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/d10365ab6b0cd0d509c341a275cb6679"></script>
+    </div>
+    <a class="privacy" href="/privacy.html">Privacy Policy</a>
+  </div>
   <div class="bar">
     <button type="button" class="btn solid" id="make-link">Create share link</button>
     <p class="note" id="panel-note" hidden>Share links work once this page is on your own website.</p>

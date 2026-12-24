@@ -938,8 +938,20 @@ async function unpackGift(text) {
    Today it lives inside the link itself (after the #, which browsers never send to a server).
    To add short links later: make saveGift() POST packGift(...) to your server and return the short URL,
    and make loadGift() read the id from the address and fetch the same text. Nothing else has to change. */
-async function saveGift(gift, tone) { const packed = await packGift(gift, tone), url = location.href.split('#')[0] + '#g=' + packed; return { url, length: url.length, packed }; }
-async function loadGift() { const embedded = $('#gift-data').textContent.trim(); if (embedded) return unpackGift(embedded); const match = location.hash.match(/^#g=([\w-]+)/); return match ? unpackGift(match[1]) : null; }
+async function saveGift(gift, tone) {
+  const packed = await packGift(gift, tone);
+  try { // Short link: the gift is stored by the Worker, only a small id travels in the link.
+    const res = await fetch('/api/gift', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: packed });
+    if (res.ok) { const { id } = await res.json(); if (id) { const url = location.origin + location.pathname + '?g=' + id; return { url, length: url.length, packed }; } }
+  } catch { /* fall through to the long link */ }
+  const url = location.href.split('#')[0].split('?')[0] + '#g=' + packed; return { url, length: url.length, packed };
+}
+async function loadGift() {
+  const embedded = $('#gift-data').textContent.trim(); if (embedded) return unpackGift(embedded);
+  const id = new URLSearchParams(location.search).get('g');
+  if (id && /^[\w-]{6,32}$/.test(id)) { const res = await fetch('/api/gift/' + id); if (!res.ok) throw new Error('Gift not found'); return unpackGift((await res.text()).trim()); }
+  const match = location.hash.match(/^#g=([\w-]+)/); return match ? unpackGift(match[1]) : null;
+}
 
 /* The same page with the gift written into it: works offline and opens straight into the gift */
 function buildGiftFile(gift, packed) {
